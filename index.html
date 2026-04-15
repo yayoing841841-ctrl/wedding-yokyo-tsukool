@@ -11,12 +11,8 @@
       --panel: rgba(9, 18, 38, 0.68);
       --panel-strong: rgba(11, 24, 49, 0.9);
       --line: rgba(138, 183, 255, 0.18);
-      --line-strong: rgba(127, 210, 255, 0.34);
       --text: #eef5ff;
       --muted: #8d9dbd;
-      --accent: #6fd3ff;
-      --accent-strong: #907cff;
-      --accent-soft: rgba(111, 211, 255, 0.12);
       --glow: 0 24px 80px rgba(0, 0, 0, 0.45);
       --font-display: "Aptos Display", "Segoe UI Variable Display", "Yu Gothic UI", sans-serif;
       --font-body: "Aptos", "Segoe UI Variable Text", "Yu Gothic UI", sans-serif;
@@ -97,10 +93,6 @@
     .hero {
       padding: 26px;
       margin-bottom: 14px;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       background:
         radial-gradient(circle at top right, rgba(111, 211, 255, 0.16), transparent 26%),
         radial-gradient(circle at bottom left, rgba(144, 124, 255, 0.16), transparent 30%),
@@ -148,8 +140,7 @@
       letter-spacing: -0.06em;
       white-space: nowrap;
       color: transparent;
-      background:
-        linear-gradient(135deg, #f8fbff 6%, #92e6ff 34%, #8d91ff 62%, #d4b3ff 100%);
+      background: linear-gradient(135deg, #f8fbff 6%, #92e6ff 34%, #8d91ff 62%, #d4b3ff 100%);
       -webkit-background-clip: text;
       background-clip: text;
       text-shadow: 0 0 28px rgba(111, 211, 255, 0.16);
@@ -201,7 +192,6 @@
     }
 
     .result-card {
-      min-height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -355,19 +345,6 @@
       color: rgba(210, 225, 255, 0.24);
     }
 
-    .lede {
-      margin: 12px 0 0;
-      min-height: 100px;
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--muted);
-    }
-
-    .lede:empty::after {
-      content: "キーワードを入力すると、見た目だけ一流の提案パネルが起動します。";
-      color: rgba(157, 177, 208, 0.34);
-    }
-
     .footer {
       margin-top: 12px;
       font-size: 12px;
@@ -399,25 +376,21 @@
       .main-title {
         min-height: 0;
       }
-
-      .lede {
-        min-height: 0;
-      }
     }
   </style>
 </head>
 <body>
   <main class="page">
     <section class="hero">
-      <div class="eyebrow">AIなしのネタ生成ツール</div>
+      <div class="eyebrow">AI Generated Ceremony Concept</div>
       <h1>結婚式余興ツクール</h1>
       <p>
         キーワードを入れると、その言葉を活かした結婚式余興案を返してくれる夢のようなツールです。
       </p>
       <div class="hero-points">
-        <span class="hero-point">HTMLだけで公開できる</span>
-        <span class="hero-point">GitHub Pages向き</span>
-        <span class="hero-point">テンプレ組み合わせ式</span>
+        <span class="hero-point">HTML ONLY</span>
+        <span class="hero-point">GITHUB PAGES READY</span>
+        <span class="hero-point">VISUALS ARE TOO SERIOUS</span>
       </div>
     </section>
 
@@ -431,7 +404,7 @@
         </div>
 
         <div class="actions">
-          <button class="primary" type="submit">余興を考える</button>
+          <button class="primary" type="submit">余興を生成する</button>
           <button class="secondary" type="button" id="randomButton">適当に入れる</button>
         </div>
 
@@ -445,57 +418,27 @@
         </div>
 
         <div class="footer">
-          でてきた余興で結婚式を盛り上げよう！
+          見た目だけ最高級で、中身だけ最悪に寄せています。
         </div>
       </form>
 
       <section class="result-card">
         <div class="result-ribbon">本日の夢のような余興案</div>
-        <h2 class="main-title" id="planTitle">キーワード待ちです</h2>
-        <p class="lede" id="planLead">左にキーワードを入れてボタンを押すと、結婚式でギリ成立しそうな余興をそれっぽく組み立てます。</p>
-
+        <h2 class="main-title" id="planTitle"></h2>
       </section>
     </section>
-
   </main>
 
   <script>
     const titleFormats = [
-      "{keyword}新婦と新郎父にう〇こプロレス対決",
-      "新郎新婦 vs {keyword} とう〇こでスペシャルな対談",
-      "{keyword}は一旦置いといて、う〇こを新婦に投げつけよう！",
+      "{keyword}が好きな新婦と新郎父に特大う〇こをプレゼント",
+      "新郎新婦 vs {keyword} がう〇こをテーマにスペシャルな対談",
+      "{keyword}を一切知らないのでとにかくう〇こについて語る余興",
+      "{keyword}のことを褒めながら最終的に全部う〇こに着地する企画",
+      "{keyword}は一旦置いといて、新婦にう○こを投げつけよう",
       "{keyword}のことを考えながら初めてのう〇こ入刀",
-      "結婚式に参列者が{keyword}ではなく、う〇こを欲しがったらあなたはどうする？"
-    ];
-
-    const flowFormats = [
-      "最初に司会が「本日のテーマは{keyword}です」と強引に宣言し、ゲストを置いていかない程度に世界観を共有。そのあと友人チームが{keyword}にまつわる寸劇を30秒ずつつなぎ、最後は新郎新婦参加の一発ネタで締めます。",
-      "{keyword}に関する三択クイズを3問だけ実施し、正解発表のたびに友人が短いモノマネか実演を差し込みます。最後に新郎新婦へ「今日の主役にぴったりな{keyword}賞」を授与して終わります。",
-      "冒頭で{keyword}紹介ムービー風の前フリを入れ、途中で友人たちが『実は結婚生活にも{keyword}は大事』という雑な理論を展開。締めに全員でポーズを決めて集合写真タイムへ流し込みます。",
-      "友人代表が{keyword}をテーマにしたランキングを発表し、各順位ごとに新郎新婦のエピソードを1つずつ差し込みます。最後は会場全体で拍手の大きさを競う参加型オチにします。"
-    ];
-
-    const hookFormats = [
-      "「なぜ今{keyword}なのか」は深く考えず、勢いだけで押し切ると逆にまとまります。",
-      "{keyword}を知らないゲストにも伝わるよう、最初の15秒で笑いどころを見せるのがコツです。",
-      "{keyword}要素は濃すぎると内輪感が出るので、3割だけ本気で7割は祝福に寄せると安全です。",
-      "{keyword}を全員が分かるものに言い換えながら進めると、雑ネタでも会場に優しくなります。"
-    ];
-
-    const safetyFormats = [
-      "{keyword}に寄せすぎて説明が長くなると空気が止まるので、1ネタ30秒以内を目安にすると安全です。",
-      "{keyword}の再現に気合いを入れすぎるより、音量と尺を抑えた方が披露宴では好印象です。",
-      "{keyword}が身内ネタ寄りなら、司会のひと言で背景説明を入れておくと事故率が下がります。",
-      "{keyword}をいじりに使うより、新郎新婦をちゃんと祝う方向に着地させると安心です。"
-    ];
-
-    const itemTemplates = [
-      "{keyword}っぽい小道具",
-      "BGMを流すスマホかPC",
-      "A4で印刷した説明カード",
-      "司会用のひと言カンペ",
-      "最後に渡すお祝いメッセージボード",
-      "勢いで押し切るための拍手係"
+      "結婚式に参列者が{keyword}ではなくう〇こを欲しがったらあなたはどうする？",
+      "新郎新婦に向かって出来立てのう〇こを見せながら{keyword}のことを考える"
     ];
 
     const randomKeywords = [
@@ -516,12 +459,11 @@
     const form = document.getElementById("generatorForm");
     const keywordInput = document.getElementById("keywordInput");
     const randomButton = document.getElementById("randomButton");
-
     const planTitle = document.getElementById("planTitle");
-    const planLead = document.getElementById("planLead");
+
     function splitKeywords(rawValue) {
       return rawValue
-        .split(/[\s、,，。\/]+/)
+        .split(/[\s、,，。/]+/)
         .map((keyword) => keyword.trim())
         .filter(Boolean);
     }
@@ -534,7 +476,7 @@
       return hash;
     }
 
-    function pickByHash(list, seed, offset = 0) {
+    function pickByHash(list, seed, offset) {
       return list[(seed + offset) % list.length];
     }
 
@@ -542,43 +484,22 @@
       return template.replaceAll("{keyword}", keyword);
     }
 
-    function buildItems(keyword, seed) {
-      const items = [];
-      for (let index = 0; index < 4; index += 1) {
-        const template = pickByHash(itemTemplates, seed, index * 2);
-        const text = fillTemplate(template, keyword);
-        if (!items.includes(text)) {
-          items.push(text);
-        }
-      }
-      return items;
-    }
-
     function generatePlan(rawValue) {
       const keywords = splitKeywords(rawValue);
-      const fallbackKeyword = "思いつき";
-      const mainKeyword = keywords[0] || fallbackKeyword;
-      const secondaryKeyword = keywords[1] || "祝福";
-      const seed = getHash(keywords.join("|") || fallbackKeyword);
+      const mainKeyword = keywords[0] || "思いつき";
+      const seed = getHash(keywords.join("|") || mainKeyword);
 
       return {
-        title: fillTemplate(pickByHash(titleFormats, seed), mainKeyword),
-        lead: `${mainKeyword}を主役ワードにしつつ、${secondaryKeyword}もそれとなく混ぜた余興案です。意味はそこまで通っていませんが、披露宴で一回聞いたら忘れにくいタイプに寄せています。`,
-        flow: fillTemplate(pickByHash(flowFormats, seed, 3), mainKeyword),
-        hook: fillTemplate(pickByHash(hookFormats, seed, 5), mainKeyword),
-        safety: fillTemplate(pickByHash(safetyFormats, seed, 7), mainKeyword),
-        items: buildItems(mainKeyword, seed)
+        title: fillTemplate(pickByHash(titleFormats, seed, 0), mainKeyword)
       };
     }
 
     function renderPlan(plan) {
       planTitle.textContent = plan.title;
-      planLead.textContent = plan.lead;
     }
 
     function clearPlan() {
       planTitle.textContent = "";
-      planLead.textContent = "";
     }
 
     function pickRandomKeywords() {
