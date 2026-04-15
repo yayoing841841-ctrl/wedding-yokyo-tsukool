@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>結婚式余興ツクール</title>
+  <style>
+    :root {
+      --bg-main: #050816;
+      --bg-secondary: #091326;
+      --panel: rgba(9, 18, 38, 0.68);
+      --panel-strong: rgba(11, 24, 49, 0.9);
+      --line: rgba(138, 183, 255, 0.18);
+      --line-strong: rgba(127, 210, 255, 0.34);
+      --text: #eef5ff;
+      --muted: #8d9dbd;
+      --accent: #6fd3ff;
+      --accent-strong: #907cff;
+      --accent-soft: rgba(111, 211, 255, 0.12);
+      --glow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --font-display: "Aptos Display", "Segoe UI Variable Display", "Yu Gothic UI", sans-serif;
+      --font-body: "Aptos", "Segoe UI Variable Text", "Yu Gothic UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(111, 211, 255, 0.16), transparent 20%),
+        radial-gradient(circle at 86% 12%, rgba(144, 124, 255, 0.18), transparent 24%),
+        radial-gradient(circle at 50% 120%, rgba(51, 98, 197, 0.22), transparent 36%),
+        linear-gradient(160deg, var(--bg-main), var(--bg-secondary) 52%, #03050d);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 92%);
+    }
+
+    body::after {
+      background: radial-gradient(circle at center, rgba(111, 211, 255, 0.08), transparent 48%);
+      filter: blur(70px);
+      opacity: 0.9;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1140px, calc(100% - 28px));
+      margin: 16px auto 24px;
+    }
+
+    .hero,
+    .panel,
+    .result-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+        var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      backdrop-filter: blur(22px) saturate(125%);
+      box-shadow: var(--glow);
+    }
+
+    .hero::before,
+    .panel::before,
+    .result-card::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .hero {
+      padding: 26px;
+      margin-bottom: 14px;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at top right, rgba(111, 211, 255, 0.16), transparent 26%),
+        radial-gradient(circle at bottom left, rgba(144, 124, 255, 0.16), transparent 30%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+        var(--panel);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -100px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(111, 211, 255, 0.34), rgba(111, 211, 255, 0));
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 211, 255, 0.22);
+      background: rgba(111, 211, 255, 0.08);
+      color: #c8efff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 24px rgba(111, 211, 255, 0.06);
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      max-width: 100%;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.6vw, 56px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      white-space: nowrap;
+      color: transparent;
+      background:
+        linear-gradient(135deg, #f8fbff 6%, #92e6ff 34%, #8d91ff 62%, #d4b3ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 0 0 28px rgba(111, 211, 255, 0.16);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      line-height: 1.7;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .hero-point {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: #d6e6ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .panel,
+    .result-card {
+      padding: 20px;
+    }
+
+    .panel {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+        rgba(7, 14, 30, 0.82);
+    }
+
+    .result-card {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background:
+        radial-gradient(circle at top right, rgba(144, 124, 255, 0.14), transparent 28%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)),
+        var(--panel-strong);
+    }
+
+    .section-label {
+      margin: 0 0 12px;
+      color: #bcd7ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .field {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #eff5ff;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 132px;
+      resize: vertical;
+      border: 1px solid rgba(127, 210, 255, 0.16);
+      border-radius: 24px;
+      padding: 14px 16px;
+      font: inherit;
+      line-height: 1.8;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(111, 211, 255, 0.03), rgba(255, 255, 255, 0.015)),
+        rgba(4, 9, 22, 0.78);
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    textarea::placeholder {
+      color: rgba(173, 190, 220, 0.52);
+    }
+
+    textarea:focus {
+      border-color: rgba(111, 211, 255, 0.42);
+      box-shadow:
+        0 0 0 4px rgba(111, 211, 255, 0.08),
+        0 16px 32px rgba(0, 0, 0, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .helper {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .primary {
+      color: #04101f;
+      background: linear-gradient(135deg, #7fe0ff, #7a8fff 58%, #ac8eff);
+      box-shadow:
+        0 18px 34px rgba(66, 112, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .secondary {
+      color: #dce8ff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 9px 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #d9e7ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .result-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 211, 255, 0.18);
+      background: rgba(111, 211, 255, 0.08);
+      color: #d6f3ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .main-title {
+      margin: 0;
+      min-height: 72px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.6vw, 44px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+
+    .main-title:empty::after {
+      content: "NO CONCEPT GENERATED";
+      color: rgba(210, 225, 255, 0.24);
+    }
+
+    .lede {
+      margin: 12px 0 0;
+      min-height: 100px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .lede:empty::after {
+      content: "キーワードを入力すると、見た目だけ一流の提案パネルが起動します。";
+      color: rgba(157, 177, 208, 0.34);
+    }
+
+    .footer {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        width: min(100% - 16px, 1140px);
+      }
+
+      .hero,
+      .panel,
+      .result-card {
+        padding: 16px;
+        border-radius: 24px;
+      }
+
+      h1 {
+        font-size: clamp(28px, 9vw, 42px);
+        white-space: normal;
+      }
+
+      .main-title {
+        min-height: 0;
+      }
+
+      .lede {
+        min-height: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">AIなしのネタ生成ツール</div>
+      <h1>結婚式余興ツクール</h1>
+      <p>
+        キーワードを入れると、その言葉を活かした結婚式余興案を返してくれる夢のようなツールです。
+      </p>
+      <div class="hero-points">
+        <span class="hero-point">HTMLだけで公開できる</span>
+        <span class="hero-point">GitHub Pages向き</span>
+        <span class="hero-point">テンプレ組み合わせ式</span>
+      </div>
+    </section>
+
+    <section class="layout">
+      <form class="panel" id="generatorForm">
+        <p class="section-label">Input</p>
+        <div class="field">
+          <label for="keywordInput">入れたいキーワード</label>
+          <textarea id="keywordInput" placeholder="例: 野球、ディズニー、ラーメン、温泉、筋トレ、猫"></textarea>
+          <div class="helper">1個でも複数でも大丈夫です。句読点やスペースで区切ると、その中から勝手に拾います。</div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="submit">余興を考える</button>
+          <button class="secondary" type="button" id="randomButton">適当に入れる</button>
+        </div>
+
+        <div class="sample-chips">
+          <span class="chip">野球</span>
+          <span class="chip">ジブリ</span>
+          <span class="chip">筋トレ</span>
+          <span class="chip">サウナ</span>
+          <span class="chip">ラーメン</span>
+          <span class="chip">アイドル</span>
+        </div>
+
+        <div class="footer">
+          でてきた余興で結婚式を盛り上げよう！
+        </div>
+      </form>
+
+      <section class="result-card">
+        <div class="result-ribbon">本日の夢のような余興案</div>
+        <h2 class="main-title" id="planTitle">キーワード待ちです</h2>
+        <p class="lede" id="planLead">左にキーワードを入れてボタンを押すと、結婚式でギリ成立しそうな余興をそれっぽく組み立てます。</p>
+
+      </section>
+    </section>
+
+  </main>
+
+  <script>
+    const titleFormats = [
+      "{keyword}新婦と新郎父にう〇こプロレス対決",
+      "新郎新婦 vs {keyword} とう〇こでスペシャルな対談",
+      "{keyword}は一旦置いといて、う〇こを新婦に投げつけよう！",
+      "{keyword}のことを考えながら初めてのう〇こ入刀",
+      "結婚式に参列者が{keyword}ではなく、う〇こを欲しがったらあなたはどうする？"
+    ];
+
+    const flowFormats = [
+      "最初に司会が「本日のテーマは{keyword}です」と強引に宣言し、ゲストを置いていかない程度に世界観を共有。そのあと友人チームが{keyword}にまつわる寸劇を30秒ずつつなぎ、最後は新郎新婦参加の一発ネタで締めます。",
+      "{keyword}に関する三択クイズを3問だけ実施し、正解発表のたびに友人が短いモノマネか実演を差し込みます。最後に新郎新婦へ「今日の主役にぴったりな{keyword}賞」を授与して終わります。",
+      "冒頭で{keyword}紹介ムービー風の前フリを入れ、途中で友人たちが『実は結婚生活にも{keyword}は大事』という雑な理論を展開。締めに全員でポーズを決めて集合写真タイムへ流し込みます。",
+      "友人代表が{keyword}をテーマにしたランキングを発表し、各順位ごとに新郎新婦のエピソードを1つずつ差し込みます。最後は会場全体で拍手の大きさを競う参加型オチにします。"
+    ];
+
+    const hookFormats = [
+      "「なぜ今{keyword}なのか」は深く考えず、勢いだけで押し切ると逆にまとまります。",
+      "{keyword}を知らないゲストにも伝わるよう、最初の15秒で笑いどころを見せるのがコツです。",
+      "{keyword}要素は濃すぎると内輪感が出るので、3割だけ本気で7割は祝福に寄せると安全です。",
+      "{keyword}を全員が分かるものに言い換えながら進めると、雑ネタでも会場に優しくなります。"
+    ];
+
+    const safetyFormats = [
+      "{keyword}に寄せすぎて説明が長くなると空気が止まるので、1ネタ30秒以内を目安にすると安全です。",
+      "{keyword}の再現に気合いを入れすぎるより、音量と尺を抑えた方が披露宴では好印象です。",
+      "{keyword}が身内ネタ寄りなら、司会のひと言で背景説明を入れておくと事故率が下がります。",
+      "{keyword}をいじりに使うより、新郎新婦をちゃんと祝う方向に着地させると安心です。"
+    ];
+
+    const itemTemplates = [
+      "{keyword}っぽい小道具",
+      "BGMを流すスマホかPC",
+      "A4で印刷した説明カード",
+      "司会用のひと言カンペ",
+      "最後に渡すお祝いメッセージボード",
+      "勢いで押し切るための拍手係"
+    ];
+
+    const randomKeywords = [
+      "野球",
+      "猫",
+      "ラーメン",
+      "温泉",
+      "ディズニー",
+      "サウナ",
+      "筋トレ",
+      "カラオケ",
+      "アイドル",
+      "平成",
+      "旅行",
+      "居酒屋"
+    ];
+
+    const form = document.getElementById("generatorForm");
+    const keywordInput = document.getElementById("keywordInput");
+    const randomButton = document.getElementById("randomButton");
+
+    const planTitle = document.getElementById("planTitle");
+    const planLead = document.getElementById("planLead");
+    function splitKeywords(rawValue) {
+      return rawValue
+        .split(/[\s、,，。\/]+/)
+        .map((keyword) => keyword.trim())
+        .filter(Boolean);
+    }
+
+    function getHash(text) {
+      let hash = 0;
+      for (let index = 0; index < text.length; index += 1) {
+        hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
+      }
+      return hash;
+    }
+
+    function pickByHash(list, seed, offset = 0) {
+      return list[(seed + offset) % list.length];
+    }
+
+    function fillTemplate(template, keyword) {
+      return template.replaceAll("{keyword}", keyword);
+    }
+
+    function buildItems(keyword, seed) {
+      const items = [];
+      for (let index = 0; index < 4; index += 1) {
+        const template = pickByHash(itemTemplates, seed, index * 2);
+        const text = fillTemplate(template, keyword);
+        if (!items.includes(text)) {
+          items.push(text);
+        }
+      }
+      return items;
+    }
+
+    function generatePlan(rawValue) {
+      const keywords = splitKeywords(rawValue);
+      const fallbackKeyword = "思いつき";
+      const mainKeyword = keywords[0] || fallbackKeyword;
+      const secondaryKeyword = keywords[1] || "祝福";
+      const seed = getHash(keywords.join("|") || fallbackKeyword);
+
+      return {
+        title: fillTemplate(pickByHash(titleFormats, seed), mainKeyword),
+        lead: `${mainKeyword}を主役ワードにしつつ、${secondaryKeyword}もそれとなく混ぜた余興案です。意味はそこまで通っていませんが、披露宴で一回聞いたら忘れにくいタイプに寄せています。`,
+        flow: fillTemplate(pickByHash(flowFormats, seed, 3), mainKeyword),
+        hook: fillTemplate(pickByHash(hookFormats, seed, 5), mainKeyword),
+        safety: fillTemplate(pickByHash(safetyFormats, seed, 7), mainKeyword),
+        items: buildItems(mainKeyword, seed)
+      };
+    }
+
+    function renderPlan(plan) {
+      planTitle.textContent = plan.title;
+      planLead.textContent = plan.lead;
+    }
+
+    function clearPlan() {
+      planTitle.textContent = "";
+      planLead.textContent = "";
+    }
+
+    function pickRandomKeywords() {
+      const pool = [...randomKeywords].sort(() => Math.random() - 0.5);
+      return pool.slice(0, 3).join(" ");
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderPlan(generatePlan(keywordInput.value));
+    });
+
+    randomButton.addEventListener("click", () => {
+      keywordInput.value = pickRandomKeywords();
+      renderPlan(generatePlan(keywordInput.value));
+    });
+
+    clearPlan();
+  </script>
+</body>
+</html>
